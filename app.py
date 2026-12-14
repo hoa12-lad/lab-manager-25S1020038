@@ -9,52 +9,50 @@ thiet_bi = [
 
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
     if so_ngay <= 0:
-        return False, "Số ngày mượn phải lớn hơn 0"
+        return False
 
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
             if tb["nguoi_muon"] is not None:
-                return False, f"Thiết bị {ma_tb} đang được mượn bởi {tb['nguoi_muon']}"
+                return False
             tb["nguoi_muon"] = ma_sv
             tb["so_ngay"] = so_ngay
-            return True, f"Mượn thành công {tb['ten']} ({ma_tb}) cho SV {ma_sv} trong {so_ngay} ngày"
+            return True
 
-    return False, f"Không tìm thấy thiết bị {ma_tb}"
+    return False
 
 
 def xem_dang_muon():
-    return [tb for tb in thiet_bi if tb["nguoi_muon"] is not None]
+    dang_muon = [tb for tb in thiet_bi if tb["nguoi_muon"] is not None]
+    for tb in dang_muon:
+        print(f"{tb['ma']} - {tb['ten']} | SV: {tb['nguoi_muon']} | Số ngày: {tb['so_ngay']}")
+    return len(dang_muon)
 
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
     if so_ngay_giu < 0:
-        return False, "Số ngày giữ không được âm", 0
+        return -1
 
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
             if tb["nguoi_muon"] is None:
-                return False, f"Thiết bị {ma_tb} hiện chưa được mượn", 0
+                return -1
 
             so_ngay_tre = max(0, so_ngay_giu - tb["so_ngay"])
             tien_phat = so_ngay_tre * MUC_PHAT
-            nguoi_muon_cu = tb["nguoi_muon"]
 
             tb["nguoi_muon"] = None
             tb["so_ngay"] = 0
 
-            if tien_phat > 0:
-                return (
-                    True,
-                    f"Trả {ma_tb} (SV {nguoi_muon_cu}) trễ {so_ngay_tre} ngày. Tiền phạt: {tien_phat} VNĐ",
-                    tien_phat,
-                )
-            return True, f"Trả {ma_tb} (SV {nguoi_muon_cu}) đúng hạn. Tiền phạt: 0 VNĐ", 0
+            return tien_phat
 
-    return False, f"Không tìm thấy thiết bị {ma_tb}", 0
+    return -1
 
 
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
-    print(muon_thiet_bi("TB01", "25S1020038", 2))
-    print("Đang mượn:", xem_dang_muon())
-    print(tra_thiet_bi("TB01", 4))
+    print("Mượn TB01:", muon_thiet_bi("TB01", "25S1020038", 2))
+    print("Số lượng đang mượn:", xem_dang_muon())
+    print("Tiền phạt trả trễ 2 ngày:", tra_thiet_bi("TB01", 4))
+    print("Mượn lại TB01:", muon_thiet_bi("TB01", "25S1020038", 3))
+    print("Tiền phạt trả đúng hạn:", tra_thiet_bi("TB01", 3))
