@@ -55,4 +55,4 @@ if __name__ == "__main__":
     print("Số lượng đang mượn:", xem_dang_muon())
     print("Tiền phạt trả trễ 2 ngày:", tra_thiet_bi("TB01", 4))
     print("Mượn lại TB01:", muon_thiet_bi("TB01", "25S1020038", 3))
-    print("Tiền phạt trả đúng hạn:", tra_thiet_bi("TB01", 3))
+    print("Trả thiết bị chưa mượn:", tra_thiet_bi("TB02", 2))
