@@ -8,7 +8,18 @@ thiet_bi = [
 
 
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
-    pass
+    if so_ngay <= 0:
+        return False, "Số ngày mượn phải lớn hơn 0"
+
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is not None:
+                return False, f"Thiết bị {ma_tb} đang được mượn bởi {tb['nguoi_muon']}"
+            tb["nguoi_muon"] = ma_sv
+            tb["so_ngay"] = so_ngay
+            return True, f"Mượn thành công {tb['ten']} ({ma_tb}) cho SV {ma_sv} trong {so_ngay} ngày"
+
+    return False, f"Không tìm thấy thiết bị {ma_tb}"
 
 
 def xem_dang_muon():
